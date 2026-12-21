@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GIOCHI EXTRA // SOFT.SIGNAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing:border-box; }
+  :root { --pink:#a98bec; --green:#22b3a0; --ink:#2a2147; --border:#3b2f63; --panel:#eceee9; }
+  body { margin:0; min-height:100vh; background:var(--green); font-family:"Space Mono",monospace; color:var(--ink); display:flex; justify-content:center; padding:14px; }
+  .win { width:100%; max-width:460px; background:var(--panel); border:2px solid var(--border); box-shadow:inset 1px 1px 0 #fff, 4px 4px 0 #000; border-radius:8px; overflow:hidden; align-self:flex-start; }
+  .hd { background:var(--pink); color:#fff; padding:8px 12px; font-weight:700; font-size:13px; }
+  .body { padding:12px; display:grid; gap:10px; }
+  a { display:flex; align-items:center; gap:12px; padding:12px; text-decoration:none; color:inherit; background:#fff; border:2px solid var(--border); box-shadow:2px 2px 0 var(--border); border-radius:6px; }
+  a:active { transform:translate(1px,1px); box-shadow:none; }
+  a span.i { font-size:30px; } a b { display:block; font-size:14px; } a small { font-size:11px; color:#5d5580; font-weight:400; }
+  p { margin:0; font-size:11px; color:#5d5580; }
+</style>
+
+<script>
+(function () {
+  window.SS_THEME = {
+    primary: "#a98bec",
+    secondary: "#22b3a0",
+    soft: "#d9c8fb",
+    ink: "#2a2147",
+    border: "#3b2f63",
+    panel: "#eceee9",
+    bgSoft: "#f4effd",
+  };
+  function softFrom(c) {
+    // soft tint: mix toward white
+    try {
+      const h = String(c).replace("#", "");
+      if (h.length !== 6) return "#d9c8fb";
+      const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      const m = (x) => Math.round(x + (255 - x) * 0.55);
+      return "#" + [m(r), m(g), m(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+    } catch { return "#d9c8fb"; }
+  }
+  window.SS_APPLY_THEME = function (c1, c2) {
+    if (c1) window.SS_THEME.primary = c1;
+    if (c2) window.SS_THEME.secondary = c2;
+    window.SS_THEME.soft = softFrom(window.SS_THEME.primary);
+    const t = window.SS_THEME;
+    const root = document.documentElement.style;
+    root.setProperty("--pink", t.primary);
+    root.setProperty("--green", t.secondary);
+    root.setProperty("--rm-accent", t.primary);
+    root.setProperty("--lcd-bg", t.secondary);
+    root.setProperty("--ink", t.ink);
+    root.setProperty("--border-dark", t.border);
+    root.setProperty("--panel-bg", t.panel);
+    root.setProperty("--pink-soft", t.soft);
+    document.body.style.background = t.secondary;
+    if (typeof window.SS_ON_THEME === "function") window.SS_ON_THEME(t);
+  };
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("c1") || q.get("c2")) window.SS_APPLY_THEME(q.get("c1") || "#a98bec", q.get("c2") || "#22b3a0");
+  } catch {}
+  window.addEventListener("message", (e) => {
+    const d = e.data || {};
+    if (d.type === "soft-signal-theme") window.SS_APPLY_THEME(d.primary, d.secondary);
+  });
+  // chiedi i colori al parent all'avvio
+  try { parent.postMessage({ type: "soft-signal-theme-request" }, "*"); } catch {}
+})();
+</script>
+
+</head>
+<body>
+<div class="win">
+  <div class="hd">GIOCHI_EXTRA.DIR</div>
+  <div class="body">
+    <a class="game-link" href="galaga.html"><span class="i">👾</span><span><b>GALAGA</b><small>spara agli alieni, schiva i tuffi</small></span></a>
+    <a class="game-link" href="peggle.html"><span class="i">🔮</span><span><b>PEGGLE</b><small>mira, spara, svuota i pioli arancioni</small></span></a>
+    <a class="game-link" href="block-blaster.html"><span class="i">🧱</span><span><b>BLOCK BLASTER</b><small>incastra i blocchi, completa le linee</small></span></a>
+    <p>enjoy!! ily </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  function withTheme(href) {
+    const t = window.SS_THEME || {};
+    const u = new URL(href, location.href);
+    if (t.primary) u.searchParams.set("c1", t.primary);
+    if (t.secondary) u.searchParams.set("c2", t.secondary);
+    return u.pathname.split("/").pop() + u.search;
+  }
+  document.querySelectorAll("a.game-link").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      location.href = withTheme(a.getAttribute("href"));
+    });
+  });
+})();
+</script>
+</body>
+</html>

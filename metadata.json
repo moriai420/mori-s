@@ -1,0 +1,6 @@
+{
+  "name": "SOFT.SIGNAL // MORI'S",
+  "description": "Console retro personale SOFT.SIGNAL con lettera, lettore MP3, gallerie memories, Pac-Man anni '80 con musica ed effetti sonori classici, diario privato, toolbox e hub stella integrato.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

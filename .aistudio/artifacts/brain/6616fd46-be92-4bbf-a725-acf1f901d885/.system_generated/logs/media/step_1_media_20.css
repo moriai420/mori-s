@@ -1,0 +1,120 @@
+/* EXTRAS: temi, testo grande, meno animazioni, blocco PIN del diario, impostazioni del read-me */
+
+/* ---------- meno animazioni ---------- */
+html[data-ss-calm="1"] *, html[data-ss-calm="1"] *::before, html[data-ss-calm="1"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+html[data-ss-calm="1"] .fx-heart { display: none !important; }
+
+/* ---------- dimensione del testo: piccolo / normale / grande ---------- */
+html[data-ss-size="piccolo"] .device-shell:not(.lock-card) { zoom: .88; }
+html[data-ss-size="piccolo"] .rm-win, html[data-ss-size="piccolo"] .ss-lock-card { zoom: .92; }
+html[data-ss-size="grande"] .device-shell:not(.lock-card) { zoom: 1.15; }
+html[data-ss-size="grande"] .rm-win, html[data-ss-size="grande"] .ss-lock-card { zoom: 1.12; }
+
+/* ---------- tocchi puliti: niente pezzi di colore rimasti sui bottoni ---------- */
+.retro-btn, .rm-btn, .rm-close, .rm-dot, .tab-btn, .plus-btn, .ss-key, .ss-ok, .style-card, .site-card, .memory-card, .track-item, #styleFab {
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+html .plus-btn { transition: transform .2s ease; }
+@media (hover: none) {
+  /* sul touch lo :active nativo puo' restare "appiccicato": lo spegniamo, l'effetto lo da .ss-press (extras.js) */
+  html .retro-btn:active { transform: none; box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--border-dark); }
+  html .rm-btn:active, html .rm-close:active { transform: none; box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--rm-border); }
+  html .plus-btn:not(.open):active { transform: none; }
+  html .plus-btn.open:active { transform: rotate(45deg); }
+  html .memory-card:active { transform: none; box-shadow: 3px 3px 0 var(--border-dark); }
+  html .site-card:active { transform: none; }
+  html .ss-key:active { transform: none; box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--border-dark, #2c2f36); }
+  html[data-ss-theme="notte"] .retro-btn:active { box-shadow: inset 1px 1px 0 #50476a, 2px 2px 0 var(--border-dark); }
+}
+/* effetto di pressione (valido ovunque, sempre rimosso quando il dito si alza) */
+html .retro-btn.ss-press { transform: translate(1px, 1px); box-shadow: inset 1px 1px 0 #aaa; }
+html[data-ss-theme="notte"] .retro-btn.ss-press { box-shadow: inset 1px 1px 0 #1a1624; }
+html .rm-btn.ss-press, html .rm-close.ss-press { transform: translate(1px, 1px); box-shadow: inset 1px 1px 0 #aaa; }
+html .plus-btn:not(.open).ss-press { transform: translate(1px, 1px); }
+html .memory-card.ss-press { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-dark); }
+html .site-card.ss-press { transform: translate(1px, 1px); }
+html .ss-key.ss-press { transform: translate(1px, 1px); box-shadow: none; }
+
+/* ---------- tema CONTRASTO (nero su bianco, bordi netti) ---------- */
+html[data-ss-theme="contrasto"] {
+  --shell-bg: #ffffff; --panel-bg: #ffffff; --ink: #000000; --ink-soft: #1a1a1a;
+  --border-dark: #000000; --border-light: #ffffff;
+  --rm-panel: #ffffff; --rm-ink: #000000; --rm-ink-soft: #1a1a1a; --rm-border: #000000; --rm-bold: #000000; --rm-tint: #ffffff;
+}
+html[data-ss-theme="contrasto"] .retro-btn, html[data-ss-theme="contrasto"] .rm-btn { border-width: 3px; font-weight: 700; }
+html[data-ss-theme="contrasto"] .pink-accent, html[data-ss-theme="contrasto"] .green-accent { background: #000 !important; color: #fff !important; text-shadow: none !important; }
+
+/* ---------- tema NOTTE ---------- */
+html[data-ss-theme="notte"] {
+  color-scheme: dark;
+  --shell-bg: #17141f; --panel-bg: #221e2c; --panel-dark: #0d0b13; --ink: #f2eef9; --ink-soft: #cdc5dc;
+  --border-dark: #07060b; --border-light: #3a334a;
+  --rm-panel: #221e2c; --rm-ink: #f2eef9; --rm-ink-soft: #cdc5dc; --rm-border: #07060b; --rm-tint: #342d44; --rm-bold: var(--pink-soft, #ffb3d9);
+}
+html[data-ss-theme="notte"] .retro-btn, html[data-ss-theme="notte"] .rm-btn:not(.rm-next):not(.rm-accent) { background: #3a334a; color: #f2eef9; box-shadow: inset 1px 1px 0 #50476a, 2px 2px 0 var(--border-dark); }
+html[data-ss-theme="notte"] input, html[data-ss-theme="notte"] textarea, html[data-ss-theme="notte"] select,
+html[data-ss-theme="notte"] .retro-select, html[data-ss-theme="notte"] .rm-input { background: #15121c; color: #f2eef9; border-color: #5a5075; }
+html[data-ss-theme="notte"] ::placeholder { color: #9a90b0; }
+/* superfici chiare del sito -> scure */
+html[data-ss-theme="notte"] :is(.quote-card, .capsule-message, .mood-tile, .place-card, .letter-paper, .track-item, .memory-card, .diary-note, .ow-item, .ow-body, .quiz-fb, .vch, .bk, .add-panel, .todo-item, .dy-compose, .dy-paper, .dy-note, .rg-result, .vintage-booth-iframe) {
+  background: #2a2536; color: #f2eef9; border-color: #5a5075;
+}
+html[data-ss-theme="notte"] :is(.place-badge, .track-item.playing, .ow-head, .ow-item.locked .ow-head, .todo-when, .todo-when.overdue, .dy-link, .delete-note-btn, .vch.used, .quiz-opts .retro-btn.no, .dy-mood, .dy-m-chill, .dy-m-happy, .dy-m-over, .dy-m-power, .dy-m-tired, .tab-btn:not(.active)) {
+  background: #3a334a; color: #f2eef9;
+}
+html[data-ss-theme="notte"] :is(.letter-paper, .dy-paper, .dy-note) { background-image: none; }
+
+/* ---------- read-me: nuovi elementi ---------- */
+.rm-icon-img { position: relative; }
+.rm-badge { position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border-radius: 50%; background: #e53935; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--rm-border, #2c2f36); }
+.rm-badge[hidden] { display: none; }
+
+.rm-set { margin: 4px 0 8px; }
+.rm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--rm-border, #2c2f36); }
+.rm-row > span { font-weight: 700; font-size: 12px; }
+.rm-seg { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.rm-btn.on { background: var(--rm-accent, #ff4fa3); color: #fff; font-weight: 700; text-shadow: 1px 1px 0 var(--rm-border, #2c2f36); }
+.rm-input {
+  width: 100%; margin: 0 0 8px; padding: 9px 10px; font-family: inherit; font-size: 14px; letter-spacing: .2em;
+  background: #fff; color: var(--rm-ink, #1e1f24); border: 2px solid var(--rm-border, #2c2f36); border-radius: 5px;
+}
+.rm-ok { color: #1b8a3a; font-weight: 700; }
+.rm-err { color: #c62828; font-weight: 700; }
+.rm-news { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--rm-border, #2c2f36); border-left: 4px solid var(--rm-accent, #ff4fa3); border-radius: 5px; background: var(--rm-tint, #ffe6f2); }
+.rm-news b.v { color: var(--rm-ink, #1e1f24); }
+.rm-news ul { margin: 6px 0 0; }
+a.rm-btn { display: block; text-decoration: none; text-align: center; line-height: 1.7; }
+textarea.rm-input { letter-spacing: 0; min-height: 70px; resize: vertical; }
+
+/* ---------- blocco PIN del diario ---------- */
+.ss-lockhost { position: relative; }
+.ss-locked > *:not(.ss-lock) { visibility: hidden; max-height: 420px; overflow: hidden; }
+.ss-lock {
+  position: absolute; inset: 0; z-index: 5; min-height: 400px;
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+  background: var(--panel-bg, #eceee9); color: var(--ink, #1e1f24); font-family: var(--font-title, "Space Mono", monospace);
+}
+.ss-lock[hidden] { display: none; }
+.ss-lock-card { width: 100%; max-width: 260px; text-align: center; }
+.ss-lock-title { font-weight: 700; font-size: 14px; margin-bottom: 10px; letter-spacing: .05em; }
+.ss-dots { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+.ss-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-dark, #2c2f36); background: transparent; }
+.ss-dots i.on { background: var(--pink, #ff4fa3); }
+.ss-lock-msg { min-height: 18px; margin: 0 0 8px; font-size: 12px; }
+.ss-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ss-key {
+  min-height: 46px; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+  background: #e2e5df; color: #1e1f24; border: 2px solid var(--border-dark, #2c2f36); border-radius: 6px;
+  box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--border-dark, #2c2f36); touch-action: manipulation;
+}
+.ss-key:active { transform: translate(1px, 1px); box-shadow: none; }
+.ss-forgot { margin-top: 10px; background: none; border: 0; text-decoration: underline; font-family: inherit; font-size: 11px; color: inherit; cursor: pointer; }
+.ss-reset { margin-top: 8px; display: flex; gap: 6px; }
+.ss-reset[hidden] { display: none; }
+.ss-reset input { flex: 1; min-width: 0; padding: 8px; font-size: 12px; border: 2px solid var(--border-dark, #2c2f36); border-radius: 5px; }
+.ss-ok { padding: 0 12px; font-family: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--border-dark, #2c2f36); border-radius: 5px; background: var(--pink, #ff4fa3); color: #fff; }
+.ss-lock.shake .ss-lock-card { animation: ssShake .35s; }
+@keyframes ssShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }

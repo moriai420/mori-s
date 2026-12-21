@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DAILY MEME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="daily-meme.css?v=3" />
+</head>
+<body>
+<div class="dm-device">
+  <div class="dm-head"><span>☺ DAILY_MEME</span><span id="dmDate"></span></div>
+  <div id="dmStage" class="dm-stage"><p class="dm-msg">carico il meme...</p></div>
+  <div id="dmPlayer" class="dm-player" hidden>
+    <div class="dm-player-row">
+      <button id="dmPlay" type="button" class="dm-btn pink">▶ ASCOLTA</button>
+      <input id="dmSeek" type="range" class="dm-slider" min="0" max="100" value="0" step="0.1" aria-label="Avanzamento audio" />
+      <span id="dmTime" class="dm-time">0:00 / 0:00</span>
+      <span class="dm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="dm-vol-row">
+      <label for="dmVol">VOL</label>
+      <input id="dmVol" type="range" class="dm-slider" min="0" max="1" value="0.9" step="0.05" aria-label="Volume audio" />
+    </div>
+    <audio id="dmAudio" preload="metadata"></audio>
+  </div>
+  <p id="dmDesc" class="dm-desc"></p>
+
+  
+  <button id="dmChangeAccount" type="button">Cambia account Google</button>
+
+
+  <div class="dm-nav">
+    <button id="dmPrev" type="button" class="dm-btn">◀</button>
+    <button id="dmToday" type="button" class="dm-btn green">★ OGGI</button>
+    <button id="dmRand" type="button" class="dm-btn">🎲</button>
+    <button id="dmNext" type="button" class="dm-btn">▶</button>
+  </div>
+  <p id="dmCount" class="dm-count"></p>
+</div>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script src="config.js"></script>
+<script src="daily-meme.js?v=11"></script>
+</body>
+</html>

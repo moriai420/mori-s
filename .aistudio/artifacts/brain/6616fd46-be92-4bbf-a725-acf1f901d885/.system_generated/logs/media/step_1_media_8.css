@@ -1,0 +1,133 @@
+/* READ-ME.EXE — icona in basso a sinistra + mini tutorial (tema MORI (viola + verde acqua)) */
+:root {
+  --rm-accent: #b79df0;
+  --rm-soft: #d9c8fb;
+  --rm-ink: #2a2147;
+  --rm-ink-soft: #5d5580;
+  --rm-border: #3b2f63;
+  --rm-panel: #ebebdc;
+  --rm-tint: #ece3ff;
+  --rm-bold: #6e4fc4;
+  --rm-overlay: rgba(25, 15, 50, 0.6);
+  --rm-strip: repeating-linear-gradient(135deg, #1f7a6e 0 8px, #a98bec 8px 16px);
+  --rm-next-bg: #1f7a6e;
+  --rm-next-color: #ffffff;
+  --rm-next-shadow: none;
+  --rm-next-weight: 700;
+}
+
+/* ---------- icona ---------- */
+.rm-icon {
+  position: fixed;
+  left: max(8px, env(safe-area-inset-left));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  width: 70px; padding: 4px;
+  background: none; border: 0; cursor: pointer;
+  font-family: var(--font-title, "Space Mono", monospace);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  opacity: .85;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.rm-icon-img {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  font-size: 22px; color: #fff;
+  background: var(--rm-accent);
+  border: 2px solid var(--rm-border);
+  border-radius: 8px;
+  box-shadow: inset 1px 1px 0 var(--rm-soft), 3px 3px 0 var(--rm-border);
+}
+.rm-icon-label {
+  font-size: 10px; font-weight: 700; color: var(--rm-ink);
+  background: var(--rm-panel);
+  border: 1px solid var(--rm-border);
+  border-radius: 3px; padding: 1px 5px; white-space: nowrap;
+}
+.rm-icon:hover, .rm-icon:focus-visible { opacity: 1; }
+.rm-icon:active .rm-icon-img { transform: translate(1px, 1px); box-shadow: inset 1px 1px 0 #aaa; }
+/* mentre scorri la pagina l'icona si nasconde ai bordi e torna quando ti fermi */
+.rm-icon.rm-away { transform: translateX(-90px); opacity: 0; pointer-events: none; }
+
+/* su telefono: più piccola, solo icona + etichetta minuscola, un po' trasparente */
+@media (max-width: 600px) {
+  .rm-icon { width: 52px; padding: 2px; opacity: .8; }
+  .rm-icon-img { width: 34px; height: 34px; font-size: 17px; border-radius: 7px; box-shadow: inset 1px 1px 0 var(--rm-soft), 2px 2px 0 var(--rm-border); }
+  .rm-icon-label { font-size: 8px; padding: 0 3px; }
+}
+
+/* ---------- finestra ---------- */
+.rm-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  background: var(--rm-overlay);
+}
+.rm-overlay[hidden] { display: none; }
+
+.rm-win {
+  width: 100%; max-width: 420px; max-height: 88vh;
+  display: flex; flex-direction: column;
+  background: var(--rm-panel);
+  border: 2px solid var(--rm-border);
+  border-radius: 8px; overflow: hidden;
+  box-shadow: inset 1px 1px 0 #fff, 5px 5px 0 var(--rm-border);
+  font-family: var(--font-body, "JetBrains Mono", monospace);
+  color: var(--rm-ink);
+}
+@supports (height: 1dvh) { .rm-win { max-height: 88dvh; } }
+
+.rm-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 6px 8px 6px 10px; color: #fff; font-size: 12px;
+  font-family: var(--font-title, "Space Mono", monospace);
+  background: var(--rm-accent);
+  border-bottom: 2px solid var(--rm-border);
+}
+.rm-head .rm-title { font-weight: 700; letter-spacing: .04em; text-shadow: 1px 1px 0 var(--rm-border); }
+.rm-head-btns { display: flex; gap: 6px; }
+.rm-close {
+  font-family: inherit; font-size: 12px; line-height: 1; cursor: pointer;
+  min-width: 30px; min-height: 28px;
+  background: #e2e5df; color: var(--rm-ink);
+  border: 2px solid var(--rm-border); border-radius: 4px;
+  box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--rm-border);
+}
+.rm-strip { height: 10px; background: var(--rm-strip); border-bottom: 2px solid var(--rm-border); }
+
+.rm-body { padding: 14px 14px 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 13px; line-height: 1.6; }
+.rm-body h2 { margin: 0 0 8px; font-family: var(--font-title, "Space Mono", monospace); font-size: 15px; letter-spacing: .03em; color: var(--rm-ink); }
+.rm-body p { margin: 0 0 9px; }
+.rm-body ul, .rm-body ol { margin: 0 0 9px; padding-left: 20px; }
+.rm-body li { margin-bottom: 4px; }
+.rm-body b { color: var(--rm-bold); }
+.rm-tag {
+  display: inline-block; font-family: var(--font-title, "Space Mono", monospace); font-size: 11px; font-weight: 700;
+  padding: 0 6px; border: 1px solid var(--rm-border); border-radius: 3px; background: var(--rm-tint);
+}
+.rm-note { font-size: 12px; color: var(--rm-ink-soft); }
+
+/* ---------- backup ---------- */
+.rm-actions { margin-top: 4px; }
+.rm-wide { display: block; width: 100%; margin-bottom: 8px; }
+.rm-status { min-height: 18px; margin: 0 0 6px; font-size: 12px; color: var(--rm-ink-soft); word-break: break-word; }
+
+/* ---------- navigazione ---------- */
+.rm-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 12px; }
+.rm-count { font-family: var(--font-title, "Space Mono", monospace); font-size: 11px; font-weight: 700; }
+.rm-btn {
+  font-family: var(--font-title, "Space Mono", monospace); font-size: 12px; cursor: pointer; min-height: 38px; padding: 6px 12px;
+  background: #e2e5df; color: var(--rm-ink);
+  border: 2px solid var(--rm-border); border-radius: 5px;
+  box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 var(--rm-border);
+  touch-action: manipulation;
+}
+.rm-btn:active { transform: translate(1px, 1px); box-shadow: inset 1px 1px 0 #aaa; }
+.rm-btn.rm-next { background: var(--rm-next-bg); color: var(--rm-next-color); font-weight: var(--rm-next-weight); text-shadow: var(--rm-next-shadow); }
+.rm-btn.rm-accent { background: var(--rm-accent); color: #fff; font-weight: 700; text-shadow: 1px 1px 0 var(--rm-border); }
+.rm-btn[disabled] { opacity: .4; cursor: default; }
+.rm-btn[hidden] { display: none; }
+
+.rm-dots { display: flex; gap: 5px; justify-content: center; padding: 0 12px; flex-wrap: wrap; }
+.rm-dot { width: 9px; height: 9px; padding: 0; border: 1px solid var(--rm-border); border-radius: 50%; background: #fff; cursor: pointer; }
+.rm-dot.on { background: var(--rm-accent); }
